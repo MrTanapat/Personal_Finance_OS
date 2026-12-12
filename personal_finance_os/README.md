@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Finance OS — Share & Install Web App (Next.js 16)
 
-## Getting Started
+เว็บแชร์และคู่มือติดตั้งแอป **SlipDashboard** สำหรับ **Scriptable บน iPhone** พัฒนาด้วย **Next.js 16.5 (App Router + Cache Components) + React 19 + TypeScript + Tailwind CSS v4** ดีไซน์สไตล์ **iOS Liquid Glass** (รองรับ Light / Dark Mode)
 
-First, run the development server:
+## โครงสร้างหลัก
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+.
+├── public/
+│   └── SlipDashboard.scriptable        # [Synced] ไฟล์ติดตั้งหลัก (ซิงก์อัตโนมัติจาก D:\SandBox\ScriptTable)
+├── lib/
+│   ├── site-config.ts                  # ตั้งค่าชื่อแอป และลิงก์ iCloud Shortcut (SHORTCUT_ICLOUD_URL)
+│   ├── scriptable.ts                   # Cached Server loader ("use cache") อ่านโค้ด/เวอร์ชัน/ขนาดไฟล์
+│   └── clipboard.ts                    # คัดลอกข้อความพร้อม iOS Safari fallback
+├── components/                         # UI Components แยกส่วน (HeroCard, ThemeToggle, Blueprint, Widget, FAQ)
+└── app/
+    ├── globals.css                     # iOS Liquid Glass design tokens & styles
+    ├── layout.tsx                      # ฟอนต์ Noto Sans Thai + Geist Mono + ป้องกันจอกะพริบตอนโหลดธีม
+    └── page.tsx                        # หน้าหลัก (Server Component)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## คำสั่งรันโปรเจค
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# รันโหมดพัฒนา (http://localhost:3000)
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# ตรวจโค้ดด้วย ESLint
+npm run lint
 
-## Learn More
+# Build สำหรับ Production
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## การอัปเดตตัวสคริปต์ `SlipDashboard`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+เมื่อแก้ไขซอร์สโค้ดของแอปใน `D:\SandBox\ScriptTable\src\` ให้รัน:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd D:\SandBox\ScriptTable
+npm run build
+```
 
-## Deploy on Vercel
+ไฟล์ `public/SlipDashboard.scriptable` ในโปรเจคนี้จะถูกอัปเดตเป็นเวอร์ชันล่าสุดให้อัตโนมัติทันที
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## การเพิ่มปุ่มติดตั้ง iCloud Shortcut แบบ 1 คลิก
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+เปิดไฟล์ `lib/site-config.ts` แล้ววางลิงก์ใน `SHORTCUT_ICLOUD_URL` — หน้าเว็บจะแสดงปุ่ม **⚡ ติดตั้ง Shortcut ScanSlipToApp (iCloud)** ให้อัตโนมัติ
